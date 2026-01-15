@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
 import { BetService } from "../services/bet.service.js";
 import { BetFormComponent } from "../bet/bet-form/bet-form.component";
 import { BetListComponent } from "../bet/bet-list/bet-list.component";
@@ -12,8 +12,8 @@ import { BetListComponent } from "../bet/bet-list/bet-list.component";
 export class DashboardComponent {
   private betService = inject(BetService);
 
-  bankRoll = this.betService.bankroll();
-  totalPnl = this.betService.totalPnl();
-  winRate = this.betService.winRate();
-  riskLevel = this.betService.reskLevel();
+  bankRoll = computed(() => this.betService.bankroll());
+  totalPnl = computed(() => this.betService.totalPnl());
+  winRate = computed(() => this.betService.winRate());
+  riskLevel = computed(() => this.betService.riskLevel());
 }

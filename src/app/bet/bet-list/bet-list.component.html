@@ -1,1 +1,32 @@
-<p>BETS LIST</p>
+<h2>Total bets {{ allBets().length }}</h2>
+<div class="bet-container">
+  <div class="bet-row header">
+    <div>Date</div>
+    <div>Match</div>
+    <div>Odds</div>
+    <div>Stake</div>
+    <div>Status</div>
+  </div>
+  @if (allBets().length) { @for (bet of allBets(); track bet.id) {
+
+  <div class="bet-row">
+    <div>{{ bet.date | date : "shortDate" }}</div>
+    <div>{{ bet.match }}</div>
+    <div>{{ bet.odds | number : "1.2-2" }}</div>
+    <div>{{ bet.stake | currency : "€ " }}</div>
+    <select [(ngModel)]="bet.outcome" (change)="updateOutcome(bet)">
+      <option value="pending">Pending</option>
+      <option value="win">🤑 Win</option>
+      <option value="loss">❌ Losss</option>
+    </select>
+
+    <span [class]="betClass(bet.pnl)">
+      {{ bet.pnl | currency : "€ " }}
+    </span>
+
+    <button class="delete-btn" (click)="deleteBet(bet.id)">🗑️</button>
+  </div>
+  } } @else {
+  <p>There is no bet yet!</p>
+  }
+</div>

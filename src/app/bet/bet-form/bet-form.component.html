@@ -1,7 +1,49 @@
 <h1>Add your bet here!</h1>
 
-<form>
-  <input type="date" name="date" value="" />
+<form class="bet-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <input type="date" name="date" value="" formControlName="date" />
+  <div class="form-row">
+    <div class="match-row">
+      <input
+        type="text"
+        name="home"
+        value=""
+        placeholder="Home Team"
+        formControlName="home"
+      />
+
+      <input
+        type="text"
+        name="away"
+        value=""
+        placeholder="Away Team"
+        formControlName="away"
+      />
+    </div>
+
+    <!--   <button type="">+</button> -->
+  </div>
+  <div class="form-row">
+    <input
+      type="number"
+      name="odds"
+      step="0.01"
+      value=""
+      placeholder="Odds"
+      formControlName="odds"
+    />
+  </div>
+  <div class="form-row">
+    <input
+      type="number"
+      name="stake"
+      value=""
+      formControlName="stake"
+      placeholder="Stake"
+    />
+  </div>
+
+  <button type="">Add to betlist</button>
 </form>
 
 <!-- 

@@ -3,11 +3,11 @@
     <h1>Backroll Tracker</h1>
 
     <div class="stats">
-      <div>Bankroll: {{ bankRoll }}</div>
-      <div>Total Pnl: {{ totalPnl }}</div>
-      <div>Win Rate: {{ winRate }}</div>
-      <div [class]="{ 'risk-high': riskLevel === 'HIGH' }">
-        Rist: {{ riskLevel }}
+      <div>Bankroll: {{ bankRoll() }}</div>
+      <div>Total Pnl: {{ totalPnl() }}</div>
+      <div>Win Rate: {{ winRate() }}</div>
+      <div [class]="{ 'risk-high': riskLevel() === 'HIGH' }">
+        Rist: {{ riskLevel() }}
       </div>
     </div>
   </header>
