@@ -1,0 +1,35 @@
+.dashboard {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 1rem;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.risk-high {
+  color: #d32f2f;
+}
+
+.bets-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+
+@media (max-width: 52em) {
+  .bets-grid {
+    grid-template-columns: 1fr;
+  }
+}
