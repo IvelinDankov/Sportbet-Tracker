@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { computed, inject, Injectable, signal } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { Bet } from "../models/bet.model.js";
 
 @Injectable({ providedIn: "root" })
@@ -81,5 +81,22 @@ export class BetService {
 
   refresh() {
     this.loadBets();
+  }
+
+  deleteBet(id: number) {
+    this.bets.update((bets) => bets.filter((bet) => bet.id !== id));
+
+    this.http.delete(`${this.baseUrl}/bet/${id}/delete`).subscribe({
+      next: () => {
+        this.loadBets();
+        this.isLoading.set(false);
+        console.log("Successfully deleted!");
+      },
+      error: (err) => {
+        this.isLoading.set(false);
+        this.error.set(err.message);
+        console.log(err.message);
+      },
+    });
   }
 }

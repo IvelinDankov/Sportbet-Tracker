@@ -6,13 +6,7 @@ import { CurrencyPipe, DecimalPipe, PercentPipe } from "@angular/common";
 
 @Component({
   selector: "app-dashboard",
-  imports: [
-    BetFormComponent,
-    BetListComponent,
-    PercentPipe,
-    CurrencyPipe,
-    DecimalPipe,
-  ],
+  imports: [BetFormComponent, BetListComponent, CurrencyPipe, DecimalPipe],
   templateUrl: "./dashboard.component.html",
   styleUrl: "./dashboard.component.scss",
 })

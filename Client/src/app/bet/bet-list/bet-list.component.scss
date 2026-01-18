@@ -75,6 +75,10 @@ select {
   }
 }
 
+.disabled {
+  background-color: #c4c4c4;
+}
+
 @media (max-width: 52em) {
   .bet-row {
     grid-template-columns: 1fr;

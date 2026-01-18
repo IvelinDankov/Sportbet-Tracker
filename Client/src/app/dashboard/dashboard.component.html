@@ -3,8 +3,10 @@
     <h1>Bankroll Tracker</h1>
 
     <div class="stats">
-      <div>Bankroll: {{ bankRoll() | currency : "€ " }}</div>
-      <div>Total Pnl: {{ totalPnl() | currency : "€ " }}</div>
+      <div>Bankroll: 💸 {{ bankRoll() | currency : "€ " }}</div>
+      <div [class]="totalPnl() < 0 ? 'negative' : 'positive'">
+        Total Pnl: {{ totalPnl() | currency : "€ " }}
+      </div>
       <div>
         Win Rate: {{ winRate() | number : "1.1-2" }}%
         <!-- Todo -->
@@ -13,7 +15,7 @@
         Rist: {{ riskLevel() }}
       </div> -->
       <div>
-        2 % is: {{ maxSafeState | currency }}
+        2 % is: {{ maxSafeState | currency : "€ " }}
         <!-- todo -->
       </div>
     </div>

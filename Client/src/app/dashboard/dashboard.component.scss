@@ -28,6 +28,14 @@ header {
   gap: 2rem;
 }
 
+.negative {
+  color: #d32f2f;
+}
+
+.positive {
+  color: #1c7ed6;
+}
+
 @media (max-width: 52em) {
   .bets-grid {
     grid-template-columns: 1fr;

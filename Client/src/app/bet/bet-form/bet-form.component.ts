@@ -52,7 +52,13 @@ export class BetFormComponent {
 
     if (this.form.valid) {
       this.betService.addBet(betData);
-      this.form.reset();
+      this.form.patchValue({
+        home: "",
+        away: "",
+        date: new Date().toISOString().slice(0, 10),
+        stake: "",
+        odds: "",
+      });
     }
   }
 }

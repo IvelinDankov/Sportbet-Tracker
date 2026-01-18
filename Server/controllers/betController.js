@@ -14,8 +14,6 @@ betController.get("/all", async (req, res) => {
 });
 
 betController.post("/new", async (req, res) => {
-  console.log("New Bet: ", req.body);
-
   try {
     const savedBet = await betService.addBet(req.body);
     res.json(savedBet);
@@ -35,6 +33,17 @@ betController.patch("/:id", async (req, res) => {
     res.json(updateBet);
   } catch (err) {
     console.log(err.message);
+    res.status(400).json({ error: err.message });
+  }
+});
+
+betController.delete("/:id/delete", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    await betService.removeItem(id);
+    res.json({ success: true });
+  } catch (err) {
     res.status(400).json({ error: err.message });
   }
 });

@@ -27,7 +27,13 @@
       {{ bet.pnl | currency : "€ " }}
     </span>
 
-    <button class="delete-btn">🗑️</button>
+    <button
+      [disabled]="betService.isLoading()"
+      (click)="onDeleteBet(bet.id)"
+      class="delete-btn"
+    >
+      🗑️
+    </button>
   </div>
   } } @else {
   <p>There is no bet yet!</p>

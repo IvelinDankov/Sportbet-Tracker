@@ -16,7 +16,7 @@ import { Bet } from "../../models/bet.model.js";
   styleUrl: "./bet-list.component.scss",
 })
 export class BetListComponent {
-  private betService = inject(BetService);
+  betService = inject(BetService);
 
   allBets = computed(() => this.betService.bets());
 
@@ -24,5 +24,9 @@ export class BetListComponent {
 
   updateOutcome(betId: number, outcome: "win" | "loss" | "pending") {
     this.betService.updateOutcome(betId, outcome as "win" | "loss");
+  }
+
+  onDeleteBet(id: number) {
+    this.betService.deleteBet(id);
   }
 }

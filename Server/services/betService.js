@@ -38,6 +38,11 @@ const betService = {
 
     return { ...updateBet, id: updateBet._id.toString() };
   },
+
+  async removeItem(id) {
+    const deleted = await Bet.findByIdAndDelete(id);
+    if (!deleted) throw new Error("Bet not found");
+  },
 };
 
 export default betService;
