@@ -1,0 +1,30 @@
+<div class="modal-overlay">
+  <div class="modal">
+    <header class="modal-header">
+      <h3>Setting Bankroll</h3>
+    </header>
+
+    <div class="modal-body">
+      <label for="Bankroll">Bankroll</label>
+      <input
+        class="bankroll-input"
+        type="number"
+        [(ngModel)]="bankrollInput"
+        max="10000"
+        min="50"
+      />
+
+      <div class="info-grid">
+        <div>Current: {{ currentBankroll() | currency: "€ " }}</div>
+        <div>2% rule {{ currentBankroll() * 0.02 | currency: "€ " }}</div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="save-btn" [disabled]="!isValid()" (click)="saveBankroll()">
+        Save
+      </button>
+      <button class="cancel-btn" (click)="closeModal()">Close</button>
+    </footer>
+  </div>
+</div>

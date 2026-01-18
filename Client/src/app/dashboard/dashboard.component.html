@@ -3,22 +3,36 @@
     <h1>Bankroll Tracker</h1>
 
     <div class="stats">
-      <div>Bankroll: 💸 {{ bankRoll() | currency : "€ " }}</div>
+      <div>Bankroll: 💸 {{ bankroll() | currency: "€ " }}</div>
       <div [class]="totalPnl() < 0 ? 'negative' : 'positive'">
-        Total Pnl: {{ totalPnl() | currency : "€ " }}
+        Total Pnl: {{ totalPnl() | currency: "€ " }}
       </div>
       <div>
-        Win Rate: {{ winRate() | number : "1.1-2" }}%
+        Win Rate: {{ winRate() | number: "1.1-2" }}%
         <!-- Todo -->
       </div>
       <!-- <div [class]="{ 'risk-high': riskLevel() === 'HIGH' }">
         Rist: {{ riskLevel() }}
       </div> -->
       <div>
-        2 % is: {{ maxSafeState | currency : "€ " }}
+        2 % is: {{ maxSafeState | currency: "€ " }}
         <!-- todo -->
       </div>
+      <!-- dashboard.component.html - ДОБАВИ -->
+      <button class="settings-btn" (click)="showSettings = true">
+        ⚙️ {{ bankroll() | currency: "€" }}
+      </button>
     </div>
+
+    <!-- Settings Modal -->
+    @if (showSettings) {
+      <app-settings-modal
+        [currentBankroll]="bankroll()"
+        (bankrollSaved)="onBankrollSaved($event)"
+        (close)="showSettings = false"
+      >
+      </app-settings-modal>
+    }
   </header>
 
   <div class="bets-grid">

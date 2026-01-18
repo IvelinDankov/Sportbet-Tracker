@@ -7,35 +7,62 @@
     <div>Stake</div>
     <div>Status</div>
   </div>
-  @if (allBets().length) { @for (bet of allBets(); track bet.id) {
+  @if (allBets().length) {
+    @for (bet of betService.paginatedBets(); track bet.id) {
+      <div class="bet-row">
+        <div>{{ bet.date | date: "shortDate" }}</div>
+        <div>{{ bet.match }}</div>
+        <div>{{ bet.odds | number: "1.2-2" }}</div>
+        <div>{{ bet.stake | currency: "€ " }}</div>
+        <select
+          [(ngModel)]="bet.outcome"
+          (ngModelChange)="updateOutcome(bet.id, $event)"
+        >
+          <option value="pending">⏳ Pending</option>
+          <option value="win">🤑 Win</option>
+          <option value="loss">❌ Losss</option>
+        </select>
 
-  <div class="bet-row">
-    <div>{{ bet.date | date : "shortDate" }}</div>
-    <div>{{ bet.match }}</div>
-    <div>{{ bet.odds | number : "1.2-2" }}</div>
-    <div>{{ bet.stake | currency : "€ " }}</div>
-    <select
-      [(ngModel)]="bet.outcome"
-      (ngModelChange)="updateOutcome(bet.id, $event)"
-    >
-      <option value="pending">⏳ Pending</option>
-      <option value="win">🤑 Win</option>
-      <option value="loss">❌ Losss</option>
-    </select>
+        <span [class]="betClass(bet.pnl)">
+          {{ bet.pnl | currency: "€ " }}
+        </span>
 
-    <span [class]="betClass(bet.pnl)">
-      {{ bet.pnl | currency : "€ " }}
-    </span>
-
-    <button
-      [disabled]="betService.isLoading()"
-      (click)="onDeleteBet(bet.id)"
-      class="delete-btn"
-    >
-      🗑️
-    </button>
-  </div>
-  } } @else {
-  <p>There is no bet yet!</p>
+        <button
+          [disabled]="betService.isLoading()"
+          (click)="onDeleteBet(bet.id)"
+          class="delete-btn"
+        >
+          🗑️
+        </button>
+      </div>
+    }
+  } @else {
+    <p>There is no bet yet!</p>
   }
 </div>
+
+@if (betService.totalPages() > 1) {
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="betService.currentPage() === 1">
+      🔙
+    </button>
+
+    @for (page of getPages(); track page) {
+      <button (click)="goToPage(page)" type="" class="page-btn">
+        {{ page }}
+      </button>
+    }
+
+    <button
+      (click)="nextPage()"
+      type=""
+      [disabled]="betService.currentPage() === betService.totalPages()"
+    >
+      🔜
+    </button>
+
+    <span
+      >Page {{ betService.currentPage() }} of {{ betService.totalPages() }}
+    </span>
+  </div>
+}

@@ -3,19 +3,26 @@ import { BetService } from "../services/bet.service.js";
 import { BetFormComponent } from "../bet/bet-form/bet-form.component";
 import { BetListComponent } from "../bet/bet-list/bet-list.component";
 import { CurrencyPipe, DecimalPipe, PercentPipe } from "@angular/common";
+import { SettingsModalComponent } from "../settings-modal/settings-modal.component";
 
 @Component({
   selector: "app-dashboard",
-  imports: [BetFormComponent, BetListComponent, CurrencyPipe, DecimalPipe],
+  imports: [
+    BetFormComponent,
+    BetListComponent,
+    CurrencyPipe,
+    DecimalPipe,
+    SettingsModalComponent,
+  ],
   templateUrl: "./dashboard.component.html",
   styleUrl: "./dashboard.component.scss",
 })
 export class DashboardComponent {
   private betService = inject(BetService);
 
-  bankRoll = computed(() => this.betService.bankroll() + this.totalPnl());
+  bankroll = computed(() => this.betService.bankroll() + this.totalPnl());
   totalPnl = computed(() =>
-    this.betService.bets().reduce((sum, bet) => sum + bet.pnl, 0)
+    this.betService.bets().reduce((sum, bet) => sum + bet.pnl, 0),
   );
 
   winRate = computed(() => {
@@ -33,7 +40,7 @@ export class DashboardComponent {
   });
 
   highRiskBets = computed(() => {
-    const currentBankroll = this.bankRoll();
+    const currentBankroll = this.bankroll();
     const riskThreshold = currentBankroll * 0.02; // 2% rule
 
     return this.betService
@@ -42,6 +49,13 @@ export class DashboardComponent {
   });
 
   get maxSafeState() {
-    return this.bankRoll() * 0.02;
+    return this.bankroll() * 0.02;
+  }
+
+  showSettings = false;
+
+  onBankrollSaved(newAmount: number) {
+    this.betService.setBankroll(newAmount);
+    this.showSettings = false;
   }
 }
